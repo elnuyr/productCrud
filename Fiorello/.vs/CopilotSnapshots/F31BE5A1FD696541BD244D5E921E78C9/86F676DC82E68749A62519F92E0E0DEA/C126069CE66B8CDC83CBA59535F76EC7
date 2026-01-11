@@ -1,0 +1,127 @@
+﻿using Fiorello.Data;
+using Fiorello.Models;
+using Fiorello.Services.Interfaces;
+using Fiorello.ViewModels.Product;
+using Microsoft.EntityFrameworkCore;
+
+namespace Fiorello.Services
+{
+    public class ProductService : IProductService
+    {
+        private readonly AppDbContext _context;
+        private readonly IWebHostEnvironment _env;
+        public ProductService(AppDbContext context, IWebHostEnvironment env)
+        {
+            _context = context;
+            _env = env;
+        }
+
+        public async Task<IEnumerable<ProductVM>> GetAllAdminAsync()
+        {
+            var products = await _context.Products.Include(m => m.ProductImages).Select(p => new ProductVM
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Price = p.Price,
+                CategoryId = p.CategoryId,
+                Image = p.ProductImages.Where(m => m.IsMain).Select(m => m.Image).FirstOrDefault()
+            }).ToListAsync();
+            return products;
+        }
+
+        public async Task<IEnumerable<ProductUIVM>> GetAllAsync()
+        {
+            var products = await _context.Products.Include(m => m.ProductImages).Select(p => new ProductUIVM
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Price = p.Price,
+                CategoryId = p.CategoryId,
+                Image = p.ProductImages.Where(m => m.IsMain).Select(m => m.Image).FirstOrDefault()
+            }).ToListAsync();
+            return products;
+        }
+
+        public async Task<ProductDetailVM> GetByIdAsync(int? id)
+        {
+            if (id == null) return null;
+            var p = await _context.Products.Include(p => p.ProductImages).FirstOrDefaultAsync(x => x.Id == id);
+            if (p == null) return null;
+            return new ProductDetailVM
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Description = p.Description,
+                Price = p.Price,
+                ProductImages = p.ProductImages.Select(pi => new ProductImageVM { Image = pi.Image, IsMain = pi.IsMain }).ToList()
+            };
+        }
+
+        public async Task CreateAsync(ProductCreateVM model)
+        {
+            string fileName = null;
+            if (model.MainImage != null)
+            {
+                var uploads = Path.Combine(_env.WebRootPath, "uploads/products");
+                if (!Directory.Exists(uploads)) Directory.CreateDirectory(uploads);
+                fileName = Guid.NewGuid().ToString() + Path.GetExtension(model.MainImage.FileName);
+                var filePath = Path.Combine(uploads, fileName);
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await model.MainImage.CopyToAsync(stream);
+                }
+            }
+            var product = new Models.Product { Name = model.Name, Price = model.Price, CategoryId = model.CategoryId, Description = model.Description };
+            await _context.Products.AddAsync(product);
+            await _context.SaveChangesAsync();
+            if (!string.IsNullOrEmpty(fileName))
+            {
+                await _context.ProductImages.AddAsync(new ProductImage { Image = fileName, IsMain = true, ProductId = product.Id });
+                await _context.SaveChangesAsync();
+            }
+        }
+
+        public async Task DeleteAsync(int? id)
+        {
+            var product = await _context.Products.Include(p => p.ProductImages).FirstOrDefaultAsync(x => x.Id == id);
+            if (product == null) return;
+            foreach (var img in product.ProductImages)
+            {
+                var path = Path.Combine(_env.WebRootPath, "uploads/products", img.Image);
+                if (File.Exists(path)) File.Delete(path);
+            }
+            _context.Products.Remove(product);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task UpdateAsync(int id, ProductUpdateVM model)
+        {
+            var product = await _context.Products.Include(p => p.ProductImages).FirstOrDefaultAsync(x => x.Id == id);
+            if (product == null) return;
+            product.Name = model.Name;
+            product.Price = model.Price;
+            product.CategoryId = model.CategoryId;
+            if (model.MainImage != null)
+            {
+                // delete old main
+                var oldMain = product.ProductImages.FirstOrDefault(pi => pi.IsMain);
+                if (oldMain != null)
+                {
+                    var oldPath = Path.Combine(_env.WebRootPath, "uploads/products", oldMain.Image);
+                    if (File.Exists(oldPath)) File.Delete(oldPath);
+                    _context.ProductImages.Remove(oldMain);
+                }
+                var uploads = Path.Combine(_env.WebRootPath, "uploads/products");
+                if (!Directory.Exists(uploads)) Directory.CreateDirectory(uploads);
+                var fileName = Guid.NewGuid().ToString() + Path.GetExtension(model.MainImage.FileName);
+                var filePath = Path.Combine(uploads, fileName);
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await model.MainImage.CopyToAsync(stream);
+                }
+                await _context.ProductImages.AddAsync(new ProductImage { Image = fileName, IsMain = true, ProductId = product.Id });
+            }
+            await _context.SaveChangesAsync();
+        }
+    }
+}

@@ -1,0 +1,86 @@
+﻿
+@model IEnumerable<BlogVM>
+
+<div id="content">
+    <div id="content-header">
+        <div id="breadcrumb">
+            <a href="#" title="Go to Home" class="tip-bottom">
+                <i class="icon-home"></i> Home
+            </a>
+            <a href="#" class="current">Tables</a>
+        </div>
+        <h1>Tables</h1>
+    </div>
+
+    <div class="container-fluid">
+        <hr>
+
+        <div class="row-fluid">
+            <div class="span12">
+                <div class="widget-box">
+
+                    <div class="widget-title">
+                        <span class="icon">
+                            <i class="icon-th"></i>
+                        </span>
+                        <h5>Slider</h5>
+
+                        <a asp-action="Create" class="btn btn-success pull-right" style="margin:5px 10px 0 0;">
+                            Create
+                        </a>
+                    </div>
+
+
+                    <div class="widget-content nopadding">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Title</th>
+                                    <th>Description</th>
+                                    <th>Teacher Name</th>
+                                    <th>Created Date</th>
+                                    <th style="width:200px; text-align:center;">Operations</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="odd gradeX">
+                                        <td>
+                                            @if (item.BlogImage != null && item.BlogImage.Ismain)
+                                            {
+                                                <img src="~/assets/img/@item.BlogImage.Image"
+                                                     alt="Blog image"
+                                                     width="100"
+                                                     height="100"
+                                                     style="object-fit:cover;" />
+                                            }
+                                            else
+                                            {
+                                                <span>No image</span>
+                                            }
+                                        </td>
+
+                                        <td>@item.Title</td>
+                                        <td>@item.Description</td>
+                                        <td>@item.TeacherName</td>
+                                        <td>@item.CreatedDate.ToString("dd/MM/yyyy")</td>
+                                        <td style="text-align:center;">
+                                            <a href="#" class="btn btn-info btn-mini">View</a>
+                                            <a href="#" class="btn btn-warning btn-mini">Update</a>
+                                            <a href="#" class="btn btn-danger btn-mini">Delete</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

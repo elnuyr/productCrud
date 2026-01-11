@@ -1,0 +1,87 @@
+﻿@model IEnumerable<ProductVM>
+
+<div id="content">
+    <div class="container-fluid">
+        <div class="row-fluid">
+            <div class="span12">
+
+                <div class="widget-box">
+                    <div class="widget-title">
+                        <span class="icon"><i class="icon-th"></i></span>
+                        <h5>Product List</h5>
+                        <a asp-action="Create"
+                           class="btn btn-success btn-small pull-right">
+                            <i class="icon-plus"></i> Create New
+                        </a>
+                    </div>
+
+                    <div class="widget-content nopadding">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Id</th>
+                                    <th class="text-center">Name</th>
+                                    <th class="text-center">Price</th>
+                                    <th class="text-center">Image</th>
+                                    <th style="width:220px" class="text-center">
+                                        Operations
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="text-center">@item.Id</td>
+                                        <td class="text-center">@item.Name</td>
+                                        <td class="text-center">@item.Price</td>
+                                        <td class="text-center">
+                                            @if (!string.IsNullOrEmpty(item.Image))
+                                            {
+                                                <img src="~/uploads/products/@item.Image"
+                                                     style="width:60px;height:60px;object-fit:cover;"
+                                                     alt="Product Image" />
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">No image</span>
+                                            }
+                                        </td>
+                                        <td class="text-center">
+                                            <a asp-action="Detail"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-info btn-sm"
+                                               title="Detail">
+                                                <i class="fa-regular fa-pen-to-square"></i>
+                                            </a>
+
+                                            <a asp-action="Update"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-warning btn-sm"
+                                               title="Edit">
+                                                <i class="fa-solid fa-pen"></i>
+                                            </a>
+
+                                            <form asp-action="Delete" method="post" style="display:inline-block;" onsubmit="return confirm('Are you sure?');">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <button type="submit" class="btn btn-danger btn-sm" title="Delete">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            </form>
+
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />

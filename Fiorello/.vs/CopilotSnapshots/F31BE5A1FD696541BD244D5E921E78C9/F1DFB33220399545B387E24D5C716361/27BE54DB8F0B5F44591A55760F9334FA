@@ -1,0 +1,99 @@
+﻿using Fiorello.Services.Interfaces;
+using Fiorello.ViewModels.Product;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Fiorello.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class ProductController : Controller
+    {
+        private readonly IProductService _productService;
+        private readonly ICategoryService _categoryService;
+        public ProductController(IProductService productService, ICategoryService categoryService)
+        {
+            _productService = productService;
+            _categoryService = categoryService;
+        }
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            var results = await _productService.GetAllAdminAsync();
+            return View(results);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            var categories = await _categoryService.GetAllAsync();
+            ViewBag.Categories = categories;
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(ProductCreateVM model)
+        {
+            if (!ModelState.IsValid)
+            {
+                var categories = await _categoryService.GetAllAsync();
+                ViewBag.Categories = categories;
+                return View(model);
+            }
+
+            await _productService.CreateAsync(model);
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int? id)
+        {
+            if (id is null) return BadRequest();
+            var product = await _productService.GetByIdAsync(id);
+            if (product is null) return NotFound();
+            var categories = await _categoryService.GetAllAsync();
+            ViewBag.Categories = categories;
+            var model = new ProductUpdateVM
+            {
+                Id = product.Id,
+                Name = product.Name,
+                Description = product.Description,
+                Price = product.Price
+            };
+            ViewBag.ProductDetail = product.ProductImages; // Assuming ProductImages is the property that contains the images
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, ProductUpdateVM model)
+        {
+            if (!ModelState.IsValid)
+            {
+                var categories = await _categoryService.GetAllAsync();
+                ViewBag.Categories = categories;
+                return View(model);
+            }
+            await _productService.UpdateAsync(id, model);
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SetMainImage(int productId, int imageId)
+        {
+            await _productService.SetMainImageAsync(productId, imageId);
+            return RedirectToAction(nameof(Edit), new { id = productId });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteImage(int imageId, int productId)
+        {
+            await _productService.DeleteImageAsync(imageId);
+            return RedirectToAction(nameof(Edit), new { id = productId });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Delete(int id)
+        {
+            await _productService.DeleteAsync(id);
+            return RedirectToAction(nameof(Index));
+        }
+    }
+}

@@ -1,0 +1,53 @@
+﻿@model Fiorello.ViewModels.Product.ProductUpdateVM
+
+@{
+    ViewBag.Title = "Edit Product";
+}
+<div class="container" style="margin-top:20px;">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Edit Product</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Existing Images</label>
+                        <div class="d-flex gap-3 flex-wrap">
+                            @{
+                                var detail = await (await Html.RenderActionAsync("GetType", "")/*placeholder*/);
+                            }
+                        </div>
+                    </div>
+
+                    <form asp-action="Edit" enctype="multipart/form-data" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="mb-3">
+                            <label class="form-label">Upload Images</label>
+                            <input type="file" name="Photos" multiple class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input asp-for="Name" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea asp-for="Description" class="form-control"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Price</label>
+                            <input asp-for="Price" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select asp-for="CategoryId" class="form-select" asp-items="new Microsoft.AspNetCore.Mvc.Rendering.SelectList(ViewBag.Categories, "Id", "Name")">
+                                <option value="">Choose</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-success">Save</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,224 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|c:\\users\\nesir\\desktop\\fiorellomvc\\fiorello\\viewmodels\\product\\productcreatevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|solutionrelative:viewmodels\\product\\productcreatevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|c:\\users\\nesir\\desktop\\fiorellomvc\\fiorello\\viewmodels\\product\\productupdatevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|solutionrelative:viewmodels\\product\\productupdatevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|c:\\users\\nesir\\desktop\\fiorellomvc\\fiorello\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|solutionrelative:services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|c:\\users\\nesir\\desktop\\fiorellomvc\\fiorello\\areas\\admin\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|solutionrelative:areas\\admin\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|c:\\users\\nesir\\desktop\\fiorellomvc\\fiorello\\areas\\admin\\views\\product\\update.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|solutionrelative:areas\\admin\\views\\product\\update.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|c:\\users\\nesir\\desktop\\fiorellomvc\\fiorello\\areas\\admin\\views\\product\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|solutionrelative:areas\\admin\\views\\product\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|c:\\users\\nesir\\desktop\\fiorellomvc\\fiorello\\services\\interfaces\\iproductservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|solutionrelative:services\\interfaces\\iproductservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|c:\\users\\nesir\\desktop\\fiorellomvc\\fiorello\\areas\\admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|solutionrelative:areas\\admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|c:\\users\\nesir\\desktop\\fiorellomvc\\fiorello\\viewmodels\\product\\productvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|solutionrelative:viewmodels\\product\\productvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|c:\\users\\nesir\\desktop\\fiorellomvc\\fiorello\\viewmodels\\product\\productimagevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|solutionrelative:viewmodels\\product\\productimagevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|c:\\users\\nesir\\desktop\\fiorellomvc\\fiorello\\viewmodels\\product\\productdetailvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|solutionrelative:viewmodels\\product\\productdetailvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|c:\\users\\nesir\\desktop\\fiorellomvc\\fiorello\\views\\shared\\components\\product\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8A577023-80F4-4FE1-A1A9-DD5895E79DF8}|Fiorello.csproj|solutionrelative:views\\shared\\components\\product\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Views\\Shared\\Components\\Product\\Default.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\Components\\Product\\Default.cshtml",
+              "ToolTip": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Views\\Shared\\Components\\Product\\Default.cshtml",
+              "RelativeToolTip": "Views\\Shared\\Components\\Product\\Default.cshtml",
+              "ViewState": "AgIAAD8AAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T20:56:24.14Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProductUpdateVM.cs",
+              "DocumentMoniker": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\ViewModels\\Product\\ProductUpdateVM.cs",
+              "RelativeDocumentMoniker": "ViewModels\\Product\\ProductUpdateVM.cs",
+              "ToolTip": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\ViewModels\\Product\\ProductUpdateVM.cs",
+              "RelativeToolTip": "ViewModels\\Product\\ProductUpdateVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T18:25:32.368Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ProductService.cs",
+              "DocumentMoniker": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Services\\ProductService.cs",
+              "RelativeDocumentMoniker": "Services\\ProductService.cs",
+              "ToolTip": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Services\\ProductService.cs",
+              "RelativeToolTip": "Services\\ProductService.cs",
+              "ViewState": "AgIAAKAAAAAAAAAAAAAcwK4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T18:25:48.584Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IProductService.cs",
+              "DocumentMoniker": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Services\\Interfaces\\IProductService.cs",
+              "RelativeDocumentMoniker": "Services\\Interfaces\\IProductService.cs",
+              "ToolTip": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Services\\Interfaces\\IProductService.cs",
+              "RelativeToolTip": "Services\\Interfaces\\IProductService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T18:25:20.858Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Update.cshtml",
+              "DocumentMoniker": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Areas\\Admin\\Views\\Product\\Update.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Product\\Update.cshtml",
+              "ToolTip": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Areas\\Admin\\Views\\Product\\Update.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\Product\\Update.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T18:26:31.556Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Areas\\Admin\\Views\\Product\\Create.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Product\\Create.cshtml",
+              "ToolTip": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Areas\\Admin\\Views\\Product\\Create.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\Product\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T18:26:20.837Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Areas\\Admin\\Views\\Product\\Index.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Product\\Index.cshtml",
+              "ToolTip": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Areas\\Admin\\Views\\Product\\Index.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\Product\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-11T18:40:08.513Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ProductCreateVM.cs",
+              "DocumentMoniker": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\ViewModels\\Product\\ProductCreateVM.cs",
+              "RelativeDocumentMoniker": "ViewModels\\Product\\ProductCreateVM.cs",
+              "ToolTip": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\ViewModels\\Product\\ProductCreateVM.cs",
+              "RelativeToolTip": "ViewModels\\Product\\ProductCreateVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAwA0AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T18:25:28.719Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\ProductController.cs",
+              "ToolTip": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T18:26:06.098Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ProductVM.cs",
+              "DocumentMoniker": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\ViewModels\\Product\\ProductVM.cs",
+              "RelativeDocumentMoniker": "ViewModels\\Product\\ProductVM.cs",
+              "ToolTip": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\ViewModels\\Product\\ProductVM.cs",
+              "RelativeToolTip": "ViewModels\\Product\\ProductVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T18:39:58.898Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ProductImageVM.cs",
+              "DocumentMoniker": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\ViewModels\\Product\\ProductImageVM.cs",
+              "RelativeDocumentMoniker": "ViewModels\\Product\\ProductImageVM.cs",
+              "ToolTip": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\ViewModels\\Product\\ProductImageVM.cs",
+              "RelativeToolTip": "ViewModels\\Product\\ProductImageVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T18:27:10.302Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ProductDetailVM.cs",
+              "DocumentMoniker": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\ViewModels\\Product\\ProductDetailVM.cs",
+              "RelativeDocumentMoniker": "ViewModels\\Product\\ProductDetailVM.cs",
+              "ToolTip": "C:\\Users\\nesir\\Desktop\\FiorelloMVC\\Fiorello\\ViewModels\\Product\\ProductDetailVM.cs",
+              "RelativeToolTip": "ViewModels\\Product\\ProductDetailVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T18:32:16.723Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

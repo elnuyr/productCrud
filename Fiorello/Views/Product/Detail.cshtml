@@ -1,0 +1,48 @@
+﻿@model ProductDetailVM
+
+<div class="container my-5">
+
+    <!-- MAIN DETAIL -->
+    <div class="card shadow-sm mb-5">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <img src="~/assets/img/@Model.ProductImages"
+                     class="img-fluid rounded-start"
+                     alt="Main Image">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h2 class="card-title">@Model.Description</h2>
+
+                    <p class="text-muted mb-1"><strong>Price:</strong>@Model.Price</p>
+
+
+
+                    <p class="card-text">
+                        @Model.Description
+                    </p>
+
+                    <a href="#" class="btn btn-primary mt-3">İzlə</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row g-4">
+        <!-- Card 1 -->
+        @foreach (var item in Model.ProductImages)
+        {
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="~/assets/img/@item.Image" class="card-img-top">
+
+                </div>
+            </div>
+        }
+
+        <!-- Card 2 -->
+
+    </div>
+
+</div>

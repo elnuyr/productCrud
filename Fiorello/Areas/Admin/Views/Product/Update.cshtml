@@ -1,0 +1,79 @@
+@model Fiorello.ViewModels.Product.ProductUpdateVM
+
+<div class="container" style="max-width:900px;margin:20px auto;">
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Update" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input asp-for="Name" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Price</label>
+                    <input asp-for="Price" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <input asp-for="CategoryId" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Main Image (replace)</label>
+                    <input asp-for="MainImage" type="file" class="form-control" />
+                    @if (!string.IsNullOrEmpty(Model.ExistingImage))
+                    {
+                        <div class="mt-2">
+                            <img src="~/uploads/products/@Model.ExistingImage" style="max-width:200px;" />
+                        </div>
+                    }
+                </div>
+                <button type="submit" class="btn btn-success">Update</button>
+                <a asp-action="Index" class="btn btn-light">Cancel</a>
+            </form>
+        </div>
+        <div class="col-md-6">
+            <h5>Product Images</h5>
+            <div class="row">
+                @if (ViewBag.ProductImages != null)
+                {
+                    foreach (var img in (IEnumerable<dynamic>)ViewBag.ProductImages)
+                    {
+                        <div class="col-6 mb-3 text-center">
+                            <img src="~/uploads/products/@img.Image" class="img-fluid"
+                                 style="border: @(img.IsMain ? "3px solid #6f42c1" : "1px solid #ddd"); max-height:150px;" />
+                            <div class="mt-2">
+                                <form method="post" asp-action="SetMain" style="display:inline-block;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="imageId" value="@img.Id" />
+                                    <button class="btn btn-sm btn-info" @(img.IsMain ? "disabled" : "")>Set main</button>
+                                </form>
+                                <form method="post" asp-action="DeleteImage" onsubmit="return confirm('Silinsin?');"
+                                      style="display:inline-block;margin-left:5px;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="imageId" value="@img.Id" />
+                                    <button class="btn btn-sm btn-danger" @(img.IsMain ? "disabled" : "")>Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted">No images uploaded yet.</p>
+                }
+            </div>
+
+            <hr />
+            <h6>Upload Images</h6>
+            <form method="post" asp-action="UploadImages" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <div class="mb-3">
+                    <input type="file" name="files" multiple class="form-control" />
+                </div>
+                <button class="btn btn-primary">Upload</button>
+            </form>
+        </div>
+    </div>
+</div>

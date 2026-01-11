@@ -1,0 +1,26 @@
+﻿@model SliderInfoVM
+
+<div style="max-width:600px;margin:20px auto;">
+	<form asp-action="Create" method="post" enctype="multipart/form-data">
+		@Html.AntiForgeryToken()
+
+		<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+		<div class="mb-3">
+			<label class="form-label">Title</label>
+			<input asp-for="Title" class="form-control" />
+			<span asp-validation-for="Title" class="text-danger"></span>
+		</div>
+		<div class="mb-3">
+			<label class="form-label">Description</label>
+			<textarea asp-for="Description" class="form-control"></textarea>
+			<span asp-validation-for="Description" class="text-danger"></span>
+		</div>
+		<div class="mb-3">
+			<label class="form-label">Signature Image</label>
+			<input type="file" name="SignatureImageFile" class="form-control" />
+		</div>
+		<button type="submit" class="btn btn-success">Create</button>
+		<a asp-action="Index" class="btn btn-light">Cancel</a>
+	</form>
+</div>

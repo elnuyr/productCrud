@@ -1,0 +1,66 @@
+﻿@model SliderCreateVM
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div id="content">
+    <div id="content-header">
+        <div id="breadcrumb">
+            <a asp-area="Admin" asp-controller="Slider" asp-action="Index" title="Go to Home" class="tip-bottom">
+                <i class="icon-home"></i> Home
+            </a>
+            <a asp-area="Admin" asp-controller="Slider" asp-action="Index">Sliders</a>
+            <a class="current">Create</a>
+        </div>
+        <h1>Create Slider</h1>
+    </div>
+
+    <div class="container-fluid">
+        <hr />
+
+        <div class="row-fluid">
+            <div class="span12">
+                <div class="widget-box">
+
+                    <div class="widget-title d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="icon"><i class="icon-plus"></i></span>
+                            <h5 style="display:inline-block; margin-left:5px;">Create</h5>
+                        </div>
+
+                        <div>
+                            <a asp-area="Admin" asp-controller="Slider" asp-action="Index" class="btn btn-secondary btn-sm">Back</a>
+                        </div>
+                    </div>
+
+                    <div class="widget-content nopadding p-3">
+                        <form asp-area="Admin"
+                              asp-controller="Slider"
+                              asp-action="Create"
+                              method="post"
+                              enctype="multipart/form-data"
+                              class="form-horizontal">
+                            @Html.AntiForgeryToken()
+
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                            <div class="control-group">
+                                <label class="control-label" for="Image">Image</label>
+                                <div class="controls">
+                                    <input asp-for="Image" type="file" class="form-control" id="Image" />
+                                    <span asp-validation-for="Image" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-actions mt-3">
+                                <button type="submit" class="btn btn-success">Create</button>
+                                <a asp-area="Admin" asp-controller="Slider" asp-action="Index" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
